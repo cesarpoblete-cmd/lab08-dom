@@ -4,15 +4,19 @@ Navegador usado: (Microsoft Edge)
 ## Ejercicio 2: Seleccionar y modificar el DOM 
 | Instruccion | Que cambio en la pantalla | Se mantiene al recargar (Si/No) | 
 | ------------- | --------- | ----------- | 
-| textContent desde app.js | | | 
-| style.color | | | 
+| textContent desde app.js | El texto del título principal (#titulo) cambió a "Hola TECSUP"| si| 
+| style.color | El color de la letra del título cambió a azul| si| 
 
 ## Ejercicio 3: Evento click
 | Tipo de evento | Que accion lo dispara | Cuanto suma por accion | 
 |----------------|-----------------------|------------------------| 
-| click | | | 
-| dblclick | | | 
-| mouseover | | | 
+| click | Presionar y soltar una vez el botón izquierdo del mouse sobre el botón Sumar 1.| 1 por cada clic| 
+| dblclick | Hacer doble clic rápido con el mouse sobre el botón Sumar 1| 1 (por cada doble clic)| 
+| mouseover | Pasar el cursor del mouse por encima del botón Sumar 1, sin necesidad de hacer clic| 1 cada vez que el puntero entra en el area del boton
+
+ evento.type: Muestra el nombre del evento que se disparó en ese momento (por ejemplo, "clic").
+  evento.target: Muestra la etiqueta HTML exacta sobre la que ocurrió la acción (el elemento button id="btnSumar")
+
 
 ## Ejercicio 4: Eventos input y submit 
 | Prueba | Que paso en la pantalla | Se recargo la pagina (Si/No) | 
