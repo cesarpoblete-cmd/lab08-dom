@@ -30,3 +30,14 @@ const t1 = new Tarea("Terminar laboratorio 08", "Alta");
 const t2 = new Tarea("Subir cambios a GitHub", "Media");
 agregarTareaDOM(t1);
 agregarTareaDOM(t2);
+// Evento submit para agregar nuevas tareas desde el formulario
+const formTarea = document.querySelector("#form-tarea");
+const inputTitulo = document.querySelector("#input-titulo");
+const selectPrioridad = document.querySelector("#select-prioridad");
+
+formTarea.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const nuevaTarea = new Tarea(inputTitulo.value, selectPrioridad.value);
+  agregarTareaDOM(nuevaTarea);
+  inputTitulo.value = "";
+});
