@@ -2,22 +2,27 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Tarea - Lista de Tareas</title>
+  <title>Tarea - Catalogo de Libros</title>
+  <style>
+    .error { color: red; }
+  </style>
 </head>
 <body>
-  <h1>Mi Lista de Tareas</h1>
+  <h1 id="titulo">Catalogo de Libros</h1>
 
-  <form id="form-tarea">
-    <input type="text" id="input-titulo" placeholder="Nueva tarea..." required>
-    <select id="select-prioridad">
-      <option value="Alta">Alta</option>
-      <option value="Media">Media</option>
-      <option value="Baja">Baja</option>
-    </select>
-    <button type="submit">Agregar</button>
+  <!-- Adaptacion Ejercicio 3 y 4: input y submit -->
+  <form id="form-libro">
+    <input type="text" id="titulo-libro" placeholder="Escribe el titulo del libro">
+    <input type="number" id="precio-libro" placeholder="Precio en soles">
+    <button type="submit">Agregar libro</button>
   </form>
 
-  <ul id="lista-tareas"></ul>
+  <p id="vista-previa"></p>
+  <p id="mensaje"></p>
+
+  <!-- Adaptacion Ejercicio 5: lista de objetos -->
+  <h2>Libros disponibles</h2>
+  <ul id="lista-libros"></ul>
 
   <script src="app.js"></script>
 </body>

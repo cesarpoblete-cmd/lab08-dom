@@ -1,43 +1,54 @@
-class Tarea {
-  constructor(titulo, prioridad) {
+const formLibro = document.querySelector("#form-libro");
+const tituloLibro = document.querySelector("#titulo-libro");
+const precioLibro = document.querySelector("#precio-libro");
+const vistaPrevia = document.querySelector("#vista-previa");
+const mensaje = document.querySelector("#mensaje");
+const listaLibros = document.querySelector("#lista-libros");
+
+class Libro {
+  constructor(titulo, precio) {
     this.titulo = titulo;
-    this.prioridad = prioridad;
+    this.precio = precio;
+  }
+
+  conDescuento(pct) {
+    return this.precio * (1 - pct);
   }
 
   descripcion() {
-    return `${this.titulo} [Prioridad: ${this.prioridad}] `;
+    return this.titulo + " - S/ " + Number(this.precio).toFixed(2);
   }
 }
 
-const listaTareas = document.querySelector("#lista-tareas");
+const libro1 = new Libro("Cien años de soledad", 65);
+const libro2 = new Libro("El principito", 35);
+const libro3 = new Libro("Don Quijote", 80);
 
-function agregarTareaDOM(tareaObj) {
+const libros = [libro1, libro2, libro3];
+libros.forEach((libro) => {
   const li = document.createElement("li");
-  li.textContent = tareaObj.descripcion();
-
-  const btnBorrar = document.createElement("button");
-  btnBorrar.textContent = "Borrar";
-  btnBorrar.addEventListener("click", () => {
-    li.remove();
-  });
-
-  li.appendChild(btnBorrar);
-  listaTareas.appendChild(li);
-}
-
-// Objetos iniciales de prueba
-const t1 = new Tarea("Terminar laboratorio 08", "Alta");
-const t2 = new Tarea("Subir cambios a GitHub", "Media");
-agregarTareaDOM(t1);
-agregarTareaDOM(t2);
-// Evento submit para agregar nuevas tareas desde el formulario
-const formTarea = document.querySelector("#form-tarea");
-const inputTitulo = document.querySelector("#input-titulo");
-const selectPrioridad = document.querySelector("#select-prioridad");
-
-formTarea.addEventListener("submit", (evento) => {
+  li.textContent = libro.descripcion();
+  listaLibros.appendChild(li);
+});
+tituloLibro.addEventListener("input", () => {
+  vistaPrevia.textContent = "Escribiendo: " + tituloLibro.value;
+});
+formLibro.addEventListener("submit", (evento) => {
   evento.preventDefault();
-  const nuevaTarea = new Tarea(inputTitulo.value, selectPrioridad.value);
-  agregarTareaDOM(nuevaTarea);
-  inputTitulo.value = "";
+
+  if (tituloLibro.value === "" || precioLibro.value <= 0) {
+    mensaje.textContent = "Error: escribe un titulo y un precio valido";
+    mensaje.classList.add("error");
+  } else {
+    const nuevoLibro = new Libro(tituloLibro.value, precioLibro.value);
+    const li = document.createElement("li");
+    li.textContent = nuevoLibro.descripcion();
+    listaLibros.appendChild(li);
+
+    mensaje.textContent = "Agregado: " + nuevoLibro.titulo;
+    mensaje.classList.remove("error");
+    tituloLibro.value = "";
+    precioLibro.value = "";
+    vistaPrevia.textContent = "";
+  }
 });

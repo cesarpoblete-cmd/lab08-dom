@@ -1,45 +1,59 @@
 # Tarea: Mi componente interactivo
 
 ## Componente elegido
-Lista de tareas interactiva que permite registrar tareas nuevas con su nivel de prioridad y eliminarlas individualmente de la pantalla.
+Catalogo interactivo de libros adaptado a partir de los Ejercicios 2 al 5, con vista previa al escribir, validacion de formulario y creacion de objetos en pantalla.
 
 ## Codigo principal
 ```js
-class Tarea {
-  constructor(titulo, prioridad) {
+class Libro {
+  constructor(titulo, precio) {
     this.titulo = titulo;
-    this.prioridad = prioridad;
+    this.precio = precio;
+  }
+
+  conDescuento(pct) {
+    return this.precio * (1 - pct);
   }
 
   descripcion() {
-    return `${this.titulo} [Prioridad: ${this.prioridad}] `;
+    return this.titulo + " - S/ " + Number(this.precio).toFixed(2);
   }
 }
 
-const formTarea = document.querySelector("#form-tarea");
-const inputTitulo = document.querySelector("#input-titulo");
-const selectPrioridad = document.querySelector("#select-prioridad");
-const listaTareas = document.querySelector("#lista-tareas");
+const libro1 = new Libro("Cien años de soledad", 65);
+const libro2 = new Libro("El principito", 35);
+const libro3 = new Libro("Don Quijote", 80);
 
-function agregarTareaDOM(tareaObj) {
+const libros = [libro1, libro2, libro3];
+
+libros.forEach((libro) => {
   const li = document.createElement("li");
-  li.textContent = tareaObj.descripcion();
+  li.textContent = libro.descripcion();
+  listaLibros.appendChild(li);
+});
 
-  const btnBorrar = document.createElement("button");
-  btnBorrar.textContent = "Borrar";
-  btnBorrar.addEventListener("click", () => {
-    li.remove();
-  });
+tituloLibro.addEventListener("input", () => {
+  vistaPrevia.textContent = "Escribiendo: " + tituloLibro.value;
+});
 
-  li.appendChild(btnBorrar);
-  listaTareas.appendChild(li);
-}
-
-formTarea.addEventListener("submit", (evento) => {
+formLibro.addEventListener("submit", (evento) => {
   evento.preventDefault();
-  const nuevaTarea = new Tarea(inputTitulo.value, selectPrioridad.value);
-  agregarTareaDOM(nuevaTarea);
-  inputTitulo.value = "";
+
+  if (tituloLibro.value === "" || precioLibro.value <= 0) {
+    mensaje.textContent = "Error: escribe un titulo y un precio valido";
+    mensaje.classList.add("error");
+  } else {
+    const nuevoLibro = new Libro(tituloLibro.value, precioLibro.value);
+    const li = document.createElement("li");
+    li.textContent = nuevoLibro.descripcion();
+    listaLibros.appendChild(li);
+
+    mensaje.textContent = "Agregado: " + nuevoLibro.titulo;
+    mensaje.classList.remove("error");
+    tituloLibro.value = "";
+    precioLibro.value = "";
+    vistaPrevia.textContent = "";
+  }
 });
 ```
 
@@ -47,9 +61,10 @@ formTarea.addEventListener("submit", (evento) => {
 
 | Accion | Resultado esperado | Cumple (Si/No) |
 |--------|--------------------|----------------|
-| Cargar la pagina inicial | Se muestran las 2 tareas de prueba con su boton Borrar | Si |
-| Escribir tarea y dar clic en Agregar | Se agrega la nueva tarea a la lista sin recargar la pagina | Si |
-| Hacer clic en el boton Borrar de una tarea | Se elimina unicamente esa tarea de la lista en pantalla | Si |
+| Cargar la pagina inicial | Se muestran los 3 libros iniciales con su precio formateado | Si |
+| Escribir en el campo titulo | Aparece el texto "Escribiendo: [titulo]" en tiempo real | Si |
+| Enviar formulario vacio o precio 0 | Muestra mensaje en rojo sin recargar la pagina | Si |
+| Enviar libro con titulo y precio valido | Se agrega el nuevo libro a la lista en pantalla | Si |
 
 ## Por que disene asi mi clase
-Elegi los atributos `titulo` y `prioridad` porque representan la informacion esencial para organizar cualquier pendiente de forma clara. Cree el metodo `descripcion()` para encapsular el formato del texto en un solo lugar y evitar repetir concatenaciones cada vez que se dibuja un elemento en el DOM.
+Use los atributos `titulo` y `precio` siguiendo la estructura de la clase `Producto` vista en clase, ya que permiten identificar cada libro y calcular descuentos facilmente con el metodo `conDescuento(pct)`. El metodo `descripcion()` formatea el texto en soles para mostrarlo directamente en la lista del HTML.
