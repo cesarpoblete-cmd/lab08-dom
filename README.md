@@ -6,4 +6,4 @@ Bitacora de JavaScript interactivo: DOM, eventos y objetos
 
 
 - [Tarea: mi componente interactivo](notas/TAREA.md)
-- [Ver la tarea en vivo](https://github.io)
+- [Ver la tarea en vivo](https://cesarpoblete-cmd.github.io/lab08-dom/)
